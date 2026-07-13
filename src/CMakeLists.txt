@@ -4,6 +4,12 @@ qt_add_executable(
     music_stand/Application.cpp
 )
 
+set_target_properties(
+    music-stand
+    PROPERTIES
+        AUTORCC ON
+)
+
 target_sources(
     music-stand
     PRIVATE
@@ -17,6 +23,8 @@ qt_add_qml_module(
     URI music-stand
     QML_FILES
         music_stand/Main.qml
+    RESOURCES
+        music_stand/music_stand.qrc
 )
 
 target_link_libraries(

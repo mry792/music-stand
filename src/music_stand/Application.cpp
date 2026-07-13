@@ -12,6 +12,9 @@ Application::Application (int argc, char* argv[])
     setOrganizationName("M. Emery Goss");
     setApplicationVersion("0.0.1");
 
+    engine_.setInitialProperties({
+        {"source", u"qrc:/test-data/resources/test.pdf"_s},
+    });
     engine_.loadFromModule("music-stand", "Main");
 }
 }  // namespace music_stand

@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/test-data">
+        <file>resources/test.pdf</file>
+    </qresource>
+</RCC>
