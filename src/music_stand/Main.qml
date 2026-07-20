@@ -21,6 +21,18 @@ ApplicationWindow {
         }
     }
 
+    FooterToolBar {
+        id: footer
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+
+        currentPage: view.currentPage + 1
+        pageCount: document.pageCount
+
+        onSelectPage: page => view.goToPage(page - 1)
+    }
+
     Dialog {
         id: errorDialog
         title: "Error loading " + document.source

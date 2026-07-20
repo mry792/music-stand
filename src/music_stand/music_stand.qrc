@@ -1,4 +1,8 @@
 <RCC>
+    <qresource prefix="/music-stand">
+        <file>resources/menu-left-fill-svgrepo-com.svg</file>
+        <file>resources/menu-right-fill-svgrepo-com.svg</file>
+    </qresource>
     <qresource prefix="/test-data">
         <file>resources/test.pdf</file>
     </qresource>

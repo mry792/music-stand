@@ -22,6 +22,7 @@ qt_add_qml_module(
     music-stand
     URI music-stand
     QML_FILES
+        music_stand/FooterToolBar.qml
         music_stand/Main.qml
     RESOURCES
         music_stand/music_stand.qrc
