@@ -11,9 +11,23 @@ ApplicationWindow {
 
     required property url source
 
+    HeaderToolBar {
+        id: header
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+    }
+
     PdfScrollablePageView {
         id: view
-        anchors.fill: parent
+
+        anchors {
+            top: header.bottom
+            bottom: footer.top
+            left: parent.left
+            right: parent.right
+        }
+
         document: PdfDocument {
             id: document
             source: Qt.resolvedUrl(root.source)

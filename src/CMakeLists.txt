@@ -22,7 +22,9 @@ qt_add_qml_module(
     music-stand
     URI music-stand
     QML_FILES
+        music_stand/ColorSquare.qml
         music_stand/FooterToolBar.qml
+        music_stand/HeaderToolBar.qml
         music_stand/Main.qml
     RESOURCES
         music_stand/music_stand.qrc
