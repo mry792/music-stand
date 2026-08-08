@@ -4,47 +4,37 @@ import QtQuick.Pdf
 
 ApplicationWindow {
     id: root
+
+    required property url source
+
     width: 800
     height: 600
     color: "lightgrey"
     visible: true
 
-    required property url source
-
-    HeaderToolBar {
+    header: HeaderToolBar {
         id: header
-        anchors.top: parent.top
-        anchors.left: parent.left
-        anchors.right: parent.right
+    }
+
+    footer: FooterToolBar {
+        id: footer
+
+        currentPage: view.currentPage + 1
+        pageCount: document.pageCount
+
+        onSelectPage: page => view.goToPage(page - 1)
     }
 
     PdfScrollablePageView {
         id: view
 
-        anchors {
-            top: header.bottom
-            bottom: footer.top
-            left: parent.left
-            right: parent.right
-        }
+        anchors.fill: parent
 
         document: PdfDocument {
             id: document
             source: Qt.resolvedUrl(root.source)
             // onPasswordRequired: passwordDialog.open()
         }
-    }
-
-    FooterToolBar {
-        id: footer
-        anchors.bottom: parent.bottom
-        anchors.left: parent.left
-        anchors.right: parent.right
-
-        currentPage: view.currentPage + 1
-        pageCount: document.pageCount
-
-        onSelectPage: page => view.goToPage(page - 1)
     }
 
     Dialog {
