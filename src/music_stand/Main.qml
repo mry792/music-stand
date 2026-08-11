@@ -29,11 +29,37 @@ ApplicationWindow {
         id: view
 
         anchors.fill: parent
+        interactive: false
 
         document: PdfDocument {
             id: document
             source: Qt.resolvedUrl(root.source)
             // onPasswordRequired: passwordDialog.open()
+        }
+    }
+
+    AnnotationsCanvas {
+        id: canvas
+        anchors.fill: parent
+
+        PointHandler {
+            id: penToolHandler
+
+            target: canvas
+
+            onActiveChanged: {
+                if (active) {
+                    canvas.startStroke(header.paintColor)
+                } else {
+                    canvas.finishStroke()
+                }
+            }
+
+            onPointChanged: {
+                if (active) {
+                    canvas.addVertex(penToolHandler.point.position)
+                }
+            }
         }
     }
 
