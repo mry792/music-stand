@@ -1,6 +1,7 @@
 qt_add_executable(
     music-stand
     main.cpp
+    music_stand/AnnotationsRenderer.cpp
     music_stand/Application.cpp
 )
 
@@ -15,25 +16,35 @@ target_sources(
     PRIVATE
         FILE_SET HEADERS
         FILES
+            music_stand/AnnotationsRenderer.hpp
             music_stand/Application.hpp
+            music_stand/Stroke.hpp
+)
+
+target_include_directories(
+    music-stand
+    PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/music_stand
 )
 
 qt_add_qml_module(
     music-stand
     URI music-stand
     QML_FILES
-        music_stand/AnnotationsCanvas.qml
         music_stand/ColorSquare.qml
         music_stand/FooterToolBar.qml
         music_stand/HeaderToolBar.qml
         music_stand/Main.qml
     RESOURCES
         music_stand/music_stand.qrc
+    SOURCES
+        music_stand/AnnotationsCanvas.hpp
+        music_stand/AnnotationsCanvas.cpp
 )
 
 target_link_libraries(
     music-stand
     PRIVATE
+        Qt::CanvasPainter
         Qt::Core
         Qt::Gui
         Qt::Qml
