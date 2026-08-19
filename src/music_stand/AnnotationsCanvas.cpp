@@ -1,5 +1,6 @@
 #include "music_stand/AnnotationsCanvas.hpp"
 
+#include <algorithm>
 #include <stdexcept>
 
 #include <QtGui/QColor>
@@ -36,6 +37,11 @@ void AnnotationsCanvas::addVertex (QPointF vertex) {
         active_path.lineTo(vertex);
         update();
     }
+
+    first_dirty_idx_ = std::min(
+        first_dirty_idx_,
+        strokes_.size() - 1
+    );
 }
 
 // override

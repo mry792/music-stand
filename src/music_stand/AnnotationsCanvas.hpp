@@ -25,6 +25,14 @@ class AnnotationsCanvas : public QCanvasPainterItem {
         return strokes_;
     }
 
+    std::size_t first_dirty_idx () const {
+        return first_dirty_idx_;
+    }
+
+    void first_dirty_idx (std::size_t value) {
+        first_dirty_idx_ = value;
+    }
+
   public slots:
     void startStroke (QColor target_color);
 
@@ -34,6 +42,7 @@ class AnnotationsCanvas : public QCanvasPainterItem {
 
   private:
     std::vector<Stroke> strokes_;
+    std::size_t first_dirty_idx_ = 0u;
 
     QCanvasPainterItemRenderer* createItemRenderer () const override;
 };
