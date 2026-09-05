@@ -9,7 +9,7 @@
 
 class QCanvasPainter;
 
-namespace music_stand {
+namespace music_stand::qml {
 class AnnotationsRenderer : public QCanvasPainterItemRenderer {
   private:
     std::vector<Stroke> strokes_;
@@ -18,4 +18,4 @@ class AnnotationsRenderer : public QCanvasPainterItemRenderer {
 
     void paint (QCanvasPainter* painter) override;
 };
-}  // namespace music_stand
+}  // namespace music_stand::qml

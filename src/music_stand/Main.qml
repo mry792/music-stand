@@ -12,6 +12,10 @@ ApplicationWindow {
     color: "lightgrey"
     visible: true
 
+    AnnotationsDocument {
+        id: annotationsDocument
+    }
+
     header: HeaderToolBar {
         id: header
     }
@@ -38,9 +42,12 @@ ApplicationWindow {
         }
     }
 
-    AnnotationsCanvas {
+    AnnotationsPageView {
         id: canvas
         anchors.fill: parent
+
+        document: annotationsDocument
+        currentPage: view.currentPage
 
         PointHandler {
             id: penToolHandler
