@@ -6,7 +6,7 @@ ToolBar {
     id: root
     height: footerRow.implicitHeight
 
-    // Current page is 1-indexed.
+    // Current page is 0-indexed.
     required property int currentPage
     required property int pageCount
 
@@ -30,7 +30,7 @@ ToolBar {
         ToolButton {
             action: Action {
                 icon.source: "qrc:/music-stand/resources/menu-left-fill-svgrepo-com.svg"
-                enabled: root.currentPage > 1
+                enabled: root.currentPage > 0
                 onTriggered: root.selectPage(root.currentPage - 1)
             }
 
@@ -44,8 +44,8 @@ ToolBar {
 
             from: 1
             to: root.pageCount
-            value: root.currentPage
-            onValueModified: root.selectPage(value)
+            value: root.currentPage + 1  // Display is 1-indexed
+            onValueModified: root.selectPage(value - 1)
 
             Shortcut {
                 sequence: StandardKey.MoveToPreviousPage
@@ -60,7 +60,7 @@ ToolBar {
         ToolButton {
             action: Action {
                 icon.source: "qrc:/music-stand/resources/menu-right-fill-svgrepo-com.svg"
-                enabled: root.currentPage < root.pageCount
+                enabled: root.currentPage < root.pageCount - 1
                 onTriggered: root.selectPage(root.currentPage + 1)
             }
 

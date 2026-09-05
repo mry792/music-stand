@@ -19,10 +19,10 @@ ApplicationWindow {
     footer: FooterToolBar {
         id: footer
 
-        currentPage: view.currentPage + 1
+        currentPage: view.currentPage
         pageCount: document.pageCount
 
-        onSelectPage: page => view.goToPage(page - 1)
+        onSelectPage: page => view.goToPage(page)
     }
 
     PdfScrollablePageView {
