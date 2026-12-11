@@ -26,23 +26,24 @@ ApplicationWindow {
         currentPage: view.currentPage
         pageCount: document.pageCount
 
-        onSelectPage: page => view.goToPage(page)
+        onSelectPage: page => view.currentPage = page
     }
 
-    PdfScrollablePageView {
+    AnnotatedPdfPageView {
         id: view
 
         anchors.fill: parent
-        interactive: false
 
-        document: PdfDocument {
+        pdfDocument: PdfDocument {
             id: document
             source: Qt.resolvedUrl(root.source)
             // onPasswordRequired: passwordDialog.open()
         }
+
+        annotationsDocument: annotationsDocument
     }
 
-    AnnotationsPageView {
+    AnnotationsManager{
         id: canvas
         anchors.fill: parent
 

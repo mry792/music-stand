@@ -6,4 +6,7 @@
     <qresource prefix="/test-data">
         <file>resources/test.pdf</file>
     </qresource>
+    <qresource prefix="/">
+        <file>AnnotatedPdfPageView.qml</file>
+    </qresource>
 </RCC>

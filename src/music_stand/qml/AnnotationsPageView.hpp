@@ -1,5 +1,7 @@
 #pragma once
 
+#include <optional>
+
 #include <QtCanvasPainter/QCanvasPainterItem>
 #include <QtCore/QObject>
 #include <QtCore/QPointF>
@@ -8,61 +10,35 @@
 #include <QtQmlIntegration/QtQmlIntegration>
 
 #include "music_stand/Annotations.hpp"
+#include "music_stand/AnnotationsViewBase.hpp"
 
 class QCanvasPainterItemRenderer;
 
 namespace music_stand::qml {
 class AnnotationsDocument;
 
-class AnnotationsPageView : public QCanvasPainterItem {
+class AnnotationsPageView : public AnnotationsViewBase {
     Q_OBJECT
     QML_ELEMENT
 
     Q_PROPERTY(
         AnnotationsDocument* document
         REQUIRED
-        READ document
-        WRITE setDocument
+        MEMBER document_
         NOTIFY documentChanged
     )
 
     Q_PROPERTY(
         qsizetype currentPage
         REQUIRED
-        READ currentPage
-        WRITE setCurrentPage
+        MEMBER current_page_
         NOTIFY currentPageChanged
     )
 
   public:
-    explicit AnnotationsPageView (QQuickItem* parent = nullptr);
+    AnnotationsPageView (QQuickItem* parent = nullptr);
 
-    AnnotationsDocument* document () const;
-
-    qsizetype currentPage () const;
-
-    Annotations& annotations ();
-    Annotations const& annotations () const;
-
-    std::size_t first_dirty_idx () const {
-        return first_dirty_idx_;
-    }
-
-    void first_dirty_idx (std::size_t value) {
-        first_dirty_idx_ = value;
-    }
-
-  public slots:
-    // NOTE: Slot arguments need to be fully qualified.
-    void setDocument (music_stand::qml::AnnotationsDocument* document);
-
-    void setCurrentPage (qsizetype value);
-
-    void startStroke (QColor target_color);
-
-    void finishStroke ();
-
-    void addVertex (QPointF vertex);
+    Annotations const* annotations () const;
 
   signals:
     void documentChanged ();
@@ -71,11 +47,13 @@ class AnnotationsPageView : public QCanvasPainterItem {
 
   private:
     AnnotationsDocument* document_ = nullptr;
+    std::optional<QMetaObject::Connection> update_conn_;
+
     qsizetype current_page_ = 0u;
-    std::size_t first_dirty_idx_ = 0u;
 
     QCanvasPainterItemRenderer* createItemRenderer () const override;
 
-    bool setCurrentPage_noNotify (qsizetype value);
+    void on_document_changed_ ();
+    void on_annotations_changed_ (qsizetype page_idx);
 };
 }  // namespace music_stand::qml

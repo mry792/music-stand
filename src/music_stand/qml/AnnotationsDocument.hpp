@@ -25,13 +25,17 @@ class AnnotationsDocument : public QObject {
 
     qsizetype pageCount () const { return annotations_by_page_.size(); }
 
-    Annotations& annotationsPage(qsizetype value);
+    Annotations& annotationsPage(qsizetype page_idx);
+
+    void addStroke (qsizetype page_idx, music_stand::Stroke&& stroke);
 
   public slots:
     void setPageCount (qsizetype value);
 
   signals:
     void pageCountChanged ();
+
+    void annotationsChanged (qsizetype page_idx);
 
   private:
     std::vector<Annotations> annotations_by_page_;

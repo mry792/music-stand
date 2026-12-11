@@ -1,6 +1,8 @@
 qt_add_executable(
     music-stand
     main.cpp
+    music_stand/AnnotationsRenderer.cpp
+    music_stand/AnnotationsViewBase.cpp
     music_stand/Application.cpp
 )
 
@@ -16,6 +18,8 @@ target_sources(
         FILE_SET HEADERS
         FILES
             music_stand/Annotations.hpp
+            music_stand/AnnotationsRenderer.hpp
+            music_stand/AnnotationsViewBase.hpp
             music_stand/Application.hpp
             music_stand/Stroke.hpp
 )
@@ -32,6 +36,7 @@ qt_add_qml_module(
     URI music-stand
 
     QML_FILES
+        music_stand/AnnotatedPdfPageView.qml
         music_stand/ColorSquare.qml
         music_stand/FooterToolBar.qml
         music_stand/HeaderToolBar.qml
@@ -43,10 +48,12 @@ qt_add_qml_module(
     SOURCES
         music_stand/qml/AnnotationsDocument.cpp
         music_stand/qml/AnnotationsDocument.hpp
+        music_stand/qml/AnnotationsManager.cpp
+        music_stand/qml/AnnotationsManager.hpp
         music_stand/qml/AnnotationsPageView.cpp
         music_stand/qml/AnnotationsPageView.hpp
-        music_stand/qml/AnnotationsRenderer.cpp
-        music_stand/qml/AnnotationsRenderer.hpp
+        SOURCES music_stand/AnnotationsManagerRenderer.cpp
+        SOURCES music_stand/AnnotationsManagerRenderer.hpp
 )
 
 target_link_libraries(
